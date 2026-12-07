@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrigoAI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <header>
+        <h1>FrigoAI</h1>
+
+        <nav>
+            <button onclick="showPage('accueil')">Accueil</button>
+            <button onclick="showPage('frigo')">Mon frigo</button>
+            <button onclick="showPage('gestion')">Gérer mes aliments</button>
+            <button onclick="showPage('categories')">Catégories</button>
+            <button onclick="showPage('assistant')">Assistant IA</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Page d'accueil -->
+        <section id="accueil" class="page active">
+            <h2>Bienvenue sur FrigoAI</h2>
+
+            <p>Votre assistant intelligent pour gérer votre réfrigérateur.</p>
+
+            <p>Gérez vos aliments, trouvez des recettes et réduisez le gaspillage alimentaire.</p>
+
+            <button onclick="showPage('frigo')">
+                Voir mon réfrigérateur
+            </button>
+        </section>
+
+        <!-- Page Mon frigo -->
+        <section id="frigo" class="page">
+            <h2>Mon réfrigérateur</h2>
+
+            <p>Voici les aliments disponibles dans votre réfrigérateur.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aliment</th>
+                        <th>Quantité</th>
+                        <th>Catégorie</th>
+                    </tr>
+                </thead>
+
+                <tbody id="liste-aliments">
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Page de gestion des aliments -->
+        <section id="gestion" class="page">
+            <h2>Gérer mes aliments</h2>
+
+            <form id="form-aliment">
+                <label for="nom">Nom de l'aliment :</label>
+                <input type="text" id="nom" placeholder="Ex : Tomate" required>
+
+                <label for="quantite">Quantité :</label>
+                <input type="number" id="quantite" min="1" value="1" required>
+
+                <button type="submit">Ajouter</button>
+            </form>
+
+            <h3>Modifier ou supprimer un aliment</h3>
+
+            <div id="gestion-aliments"></div>
+        </section>
+
+        <!-- Page des catégories -->
+        <section id="categories" class="page">
+            <h2>Catégories alimentaires</h2>
+
+            <label for="categorie">Choisir une catégorie :</label>
+
+            <select id="categorie" onchange="filtrerCategorie()">
+                <option value="Tous">Tous les aliments</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Légumes">Légumes</option>
+                <option value="Viandes">Viandes</option>
+                <option value="Poissons">Poissons</option>
+                <option value="Produits laitiers">Produits laitiers</option>
+                <option value="Œufs">Œufs</option>
+                <option value="Féculents">Féculents</option>
+                <option value="Boissons">Boissons</option>
+                <option value="Autres">Autres</option>
+            </select>
+
+            <div id="liste-categories"></div>
+        </section>
+
+        <!-- Page Assistant IA -->
+        <section id="assistant" class="page">
+            <h2>Assistant cuisine IA</h2>
+
+            <p>Notre intelligence artificielle vous aide à trouver une recette avec les aliments disponibles.</p>
+
+            <label for="question">Votre question :</label>
+
+            <textarea id="question"
+                placeholder="Que puis-je cuisiner avec les aliments de mon frigo ?"></textarea>
+
+            <button onclick="demanderIA()">
+                Demander à l'IA
+            </button>
+
+            <div id="reponse-ia"></div>
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>FrigoAI - Projet étudiant 2026</p>
+    </footer>
+
+</body>
+</html>
